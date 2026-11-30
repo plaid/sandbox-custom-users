@@ -1,5 +1,5 @@
 > [!NOTE]
-> This repo stays up for developers who already build from these files, and the files keep working. For new work, use Sandbox Studio in the Dashboard ([open it](https://dashboard.plaid.com/developers/sandbox) or [read the docs](https://plaid.com/docs/sandbox/studio/)): every Item config in this repo is offered there as a template in the Create user dropdown, and the table below maps each file to its template. The six files under `income/document_income` are upload fixtures for Document Income rather than Item configs, so they live only here.
+> Every Item-based config in this repo is also provided directly in the [Sandbox Studio](https://dashboard.plaid.com/developers/sandbox) in the Developer Dashboard. However, the files under `income/document_income` are upload fixtures for Document Income rather than Item configs, so they can be found only here.
 
 | File in this repo | Sandbox Studio template |
 | --- | --- |
@@ -71,7 +71,7 @@ resp = requests.post(
 public_token = resp.json()["public_token"]
 ```
 
-Every config in this repo sets `roll_dates_forward: true`. When you create a Sandbox Item from one, Plaid shifts every date in the config so the most recent activity (transactions, pay days, holding price dates, loan payments) lands on the day the Item is created, keeping the spacing between dates. The files no longer need their dates rewritten to stay inside the Transactions and Income windows. Remove the flag if you want the dates used exactly as written. See [Customize Sandbox test users](https://plaid.com/docs/sandbox/user-custom/) for the field reference.
+The configs in this repo set `roll_dates_forward: true`, which causes Plaid to shift every date in the config so the most recent activity (transactions, pay days, holding price dates, loan payments) occurs on the day the Item is created. This keeps the files evergreen for use with products that have fixed lookback windows for how far they can fetch data, such as Transactions or Consumer Report products.
 
 If you want to customize these files further, see the [Custom User configuration object schema](https://plaid.com/docs/sandbox/user-custom/#configuration-object-schema) for detailed documentation on available options and fields.
 
