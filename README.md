@@ -1,5 +1,5 @@
 > [!NOTE]
-> Every Item-based config in this repo is also provided directly in the [Sandbox Studio](https://dashboard.plaid.com/developers/sandbox) in the Developer Dashboard. However, the files under `income/document_income` are upload fixtures for Document Income rather than Item configs, so they can be found only here.
+> Every Item config in this repo except the blank template is also available as a template in [Sandbox Studio](https://dashboard.plaid.com/developers/sandbox) in the Dashboard, as listed below. The files under `income/document_income` are upload fixtures for Document Income rather than Item configs, so they're only here.
 
 | File in this repo | Sandbox Studio template |
 | --- | --- |
@@ -39,7 +39,7 @@ This repo contains JSON files specifying custom users suitable for testing Plaid
 
 # How to use these files
 
-You can add these users to the Sandbox environment via the [Test Users page in the Plaid Dashboard](https://dashboard.plaid.com/developers/sandbox?tab=testUsers). For more details, see [Configuring the custom user account](https://plaid.com/docs/sandbox/user-custom/#configuring-the-custom-user-account) in the Plaid documentation.
+You can add these users to Sandbox from [Sandbox Studio](https://dashboard.plaid.com/developers/sandbox) in the Dashboard. For more details, see [Configuring the custom user account](https://plaid.com/docs/sandbox/user-custom/#configuring-the-custom-user-account) in the Plaid documentation.
 
 To use these test users without the Dashboard, directly via the API, call [`/sandbox/public_token/create`](https://plaid.com/docs/api/sandbox/#sandboxpublic_tokencreate) with:
 
@@ -71,7 +71,7 @@ resp = requests.post(
 public_token = resp.json()["public_token"]
 ```
 
-The configs in this repo set `roll_dates_forward: true`, which causes Plaid to shift every date in the config so the most recent activity (transactions, pay days, holding price dates, loan payments) occurs on the day the Item is created. This keeps the files evergreen for use with products that have fixed lookback windows for how far they can fetch data, such as Transactions or Consumer Report products.
+Every config in this repo sets `roll_dates_forward: true`. When you create an Item from one, Plaid moves its dates forward so the most recent activity (transactions, pay days, holding price dates, loan payments) lands on the creation date. However old the file is, its data stays inside the history window of products such as Transactions and Consumer Report.
 
 If you want to customize these files further, see the [Custom User configuration object schema](https://plaid.com/docs/sandbox/user-custom/#configuration-object-schema) for detailed documentation on available options and fields.
 
